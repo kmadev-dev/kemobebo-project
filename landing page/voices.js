@@ -34,8 +34,9 @@ const renderVoices = (() => {
   message.type='button';
   message.className='bubble entrance';
   message.dataset.id=id;
+  message.setAttribute('aria-haspopup','dialog');
   const label=en?(id===19||id===21?'Comment':'Message'):tag(id);
-  const action=en?(id===12?'Read both parts':'Read more in Arabic'):original(id);
+  const action=en?(id===12?'Read both parts':'Read original'):original(id);
   message.innerHTML='<span class="words"></span><span class="small">'+label+'<span>'+action+' <svg aria-hidden="true"><use href="#paper"/></svg></span></span>';
   message.firstChild.textContent=en?'“'+translations[id]+'”':'«'+arabic+'»';
   slots[i].replaceChildren(message);
@@ -71,7 +72,7 @@ const renderVoices = (() => {
  container.addEventListener('focusout',()=>queueMicrotask(sync));
  return function(english){
   en=english;
-  modal.setAttribute('aria-label',en?'Client feedback in Arabic':'من كلمات عميلاتي');
+  modal.setAttribute('aria-label',en?'Original message':'الرسالة الأصلية');
   get('.close').setAttribute('aria-label',en?'Close':'إغلاق');
   slots.forEach((_,i)=>paint(i));
   labelToggle();

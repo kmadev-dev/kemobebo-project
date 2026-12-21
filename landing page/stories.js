@@ -23,47 +23,44 @@ const notes=[
 ];
 const get=s=>document.querySelector(s);
 const tag=id=>id===19||id===21?'من تعليقاتكنّ':'من رسائلكنّ';
-// Public excerpts only. Keep private screenshots and sender information out of the site.
-const context={
- 1:['صباح الفل كوتش علا، حابة اشكرك على السيشن الرائع قد ايه كان مفيد ليا وساعدني اني اقدر اخد قراري وكتير تصفي معايا', ''],
- 2:['شكرا عزيزتي علا علي الجلسات معاكي أنا استفدت منها كثير','بعد حيره قبل ما اعمل الجلسات معاكي يارب مزيدا من النجاح بشكرك كثير'],
- 3:['','وحقيقي حقيقي استفدت ميرسي يا اجمل واحسن كوتش في الدنيا ❤️❤️'],
- 4:['كوتش علا عاملة ايه حابة اشكرك علي','واي وقت مش هتردد اكلمك علشان نعمل جلسة'],
- 5:['','شكرا كتير على الجلسه فعلا ريحتني واستفدت منها كتير شكرا لحضرتك 👍'],
- 6:['','وقل ربي زدني علما'],
- 7:['من اكتر الـ لايف كوتش الـ قابلتهم في حياتي عندهم مهنيه ..','مريحة و امينة و صادقة و مرايه حقيقية .. وودودة و فعلاً كـ عميل برتاح معاك جداً'],
- 8:['الف الف شكر لك كوتش علا استفدت منك جدا جدا جدا','بتدخلي جوا القلب بكل بساطه'],
- 9:['','وعن جد ساعدتيني وخلتيني اطلع الطاقه السلبيه و امتص الطاقه الايجابيه'],
- 10:['','بفضل الله وفضل مساعدتك الي بشكرك من قلبي'],
- 11:['ومن الحاجات المهمه الاكتشفتها معاكي ان','مشتوقه للجاي وربنا يبارك فيك وفي رزقك وعملك يارب'],
- 12:['',''],
- 14:['','من خلال الجلسات اللي حضرتها معاها و يشهد الله كان لها التأثير الإيجابي على حياتي'],
- 15:['','وحط حالي مكان لاشخاص وانو الدنيا ما رح توقف وقت بغلط'],
- 16:['ممتنة جدا وشاكرة لي اي لحظة جمعتني بيك ياكوتش علا','مبسوطة اني كنت محظوظة معاك'],
- 17:['حقيقة كنتي اعظم دليل مرشد لي','وبكون ممتنة لي وجودي وانتي كنتي سبب في اني افهم روحي وأقرب من نفسي اكثر'],
- 18:['كانت جلستي معاكي يا علا من احلى الجلسات ما شاء الله …','… المساحه اللي كنتي بتديها لي افرغ مشاعري'],
- 19:['','كنت تقولون غير الحين غير شو التغير نرد ونقول نحن خلقنا لزمن غير زمانكم'],
- 20:['','وتعلمت أستمر وأكافح بقوة وطاقة إيجابية.'],
- 21:['','وهو الاستغناء والاكتفاء بذات معينه من الاصدقاء']
-};
-const original=id=>id===12?'اقرئي الجزأين':'اقرئي المزيد';
+const original=id=>id===12?'اقرئي الجزأين':'اقرئي الأصل';
 const modal=get('#full');
+const gallery=get('#images');
 function expand(id){
- const [,quote,second]=notes.find(note=>note[0]===id);
- const [before,after]=context[id];
- const panel=get('#review-text');
- const title=document.createElement('h3');
- title.textContent=tag(id);
- panel.replaceChildren(title);
- const parts=second?[quote,second]:[[before,quote,after].filter(Boolean).join(' ')];
- for(const text of parts){
-  const paragraph=document.createElement('p');
-  paragraph.textContent=text;
-  panel.append(paragraph);
- }
+ const note=notes.find(item=>item[0]===id);
+ if(!note)return;
+ const english=document.documentElement.lang==='en';
+ const pages=id===12?[12,13]:[id];
+ gallery.replaceChildren();
+ pages.forEach((page,index)=>{
+  const zoom=document.createElement('button');
+  zoom.type='button';
+  zoom.className='story-page';
+  zoom.setAttribute('aria-pressed','false');
+  const label=english?'Zoom original image':'تكبير الصورة الأصلية';
+  zoom.setAttribute('aria-label',pages.length>1?label+' '+(index+1):label);
+  const image=new Image(1080,1920);
+  image.alt=note[index+1];
+  image.lang='ar';
+  image.src='stories/'+String(page).padStart(2,'0')+'.webp';
+  image.onerror=()=>{
+   const link=document.createElement('a');
+   link.href=image.src;
+   link.textContent=english?'Open original image':'افتحي الصورة الأصلية';
+   zoom.replaceWith(link);
+  };
+  zoom.append(image);
+  zoom.onclick=()=>{
+   const enlarge=zoom.getAttribute('aria-pressed')!=='true';
+   zoom.setAttribute('aria-pressed',String(enlarge));
+   zoom.scrollIntoView({block:'center',inline:'center',behavior:'instant'});
+  };
+  gallery.append(zoom);
+ });
  modal.showModal();
  modal.scrollTop=0;
 }
+modal.addEventListener('close',()=>gallery.replaceChildren());
 get('.close').onclick=()=>modal.close();
 modal.addEventListener('click',e=>{if(e.target===modal)modal.close()});
 document.body.addEventListener('click',e=>{
