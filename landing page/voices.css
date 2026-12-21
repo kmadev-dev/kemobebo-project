@@ -1,0 +1,57 @@
+.small,.small span,.duplex{display:flex;align-items:center;justify-content:space-between}
+.panel{overflow:hidden}.inner{width:min(89%,1180px);margin:auto;position:relative;z-index:1;padding-block:48px}
+.bubble{display:flex;width:100%;position:relative;flex-direction:column;align-items:stretch;text-align:right}
+.words{font-size:clamp(1rem,1.38vw,1.25rem);line-height:1.95;margin:auto 0;display:block;text-wrap:pretty}
+.small{margin-top:20px;padding-top:15px;border-top:1px solid #5244591c;color:var(--detail);font-size:.9rem;gap:8px}
+.small span{gap:4px;font-weight:700}.small svg{height:17px;width:17px}
+.timer{width:140px;height:3px;background:#9489a739;overflow:hidden;border-radius:3px;margin:33px auto 0}
+.timer div{background:#756694;transform:scaleX(0);height:100%;transform-origin:right;transition:transform .06s linear}
+.entrance{animation:arrive .78s ease-out both}
+@keyframes arrive{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.chat{background:#655a80;color:white;position:relative}
+.chat:before,.chat:after{content:'';position:absolute;width:45vw;height:50%;border:1px solid #ddd1e744;transform:rotate(-18deg);bottom:-12%;right:-10%;border-radius:50%}
+.chat:after{bottom:-9%;right:-9%}
+.message-heading{width:34%;text-align:center}
+.message-heading h2{font-size:clamp(2.6rem,4.1vw,4rem);line-height:1.52}
+.message-heading .timer{background:#ffffff42}.message-heading .timer div{background:#ffccd3}
+.sprig{width:130px;height:135px;color:#f0cdd1;transform:rotate(-21deg)}
+#bubbles{width:63%;display:grid;gap:19px}
+#bubbles>div{width:88%}#bubbles>div:nth-child(2){margin-right:auto}
+.bubble{min-height:157px;background:#fffdfa;color:var(--ink);border-radius:24px 24px 4px 24px;padding:20px 25px;--detail:#665880}
+.bubble .words{font-size:1.06rem}
+.bubble .small{padding-top:0;border:none;margin-top:9px}
+#bubbles>div:nth-child(2) button{border-radius:24px 24px 24px 4px;background:#e5f3ef;--detail:#33675d}
+#bubbles>div:last-child button{background:#fff0ed;--detail:#905562}
+dialog{padding:0;border:0;background:transparent;width:100%;max-width:100%;max-height:100dvh;overflow:auto}
+dialog::backdrop{background:#292133dc;backdrop-filter:blur(7px)}
+body:has(dialog[open]){overflow:hidden}
+
+
+.close{position:fixed;top:14px;left:16px;background:#fff9f5;color:var(--deep);font:32px/1 Arial;border-radius:50%;width:45px;height:45px;z-index:5;box-shadow:0 2px 16px #4437542f}
+
+.clock{position:relative;display:flex;align-items:center;justify-content:center;width:max-content;margin:33px auto 0}
+.message-heading .timer{margin:0}
+#pause-voices{position:absolute;inset-inline-start:100%;width:44px;height:44px;display:grid;place-items:center;color:#ffedf0}
+#pause-voices svg{width:19px;height:19px}
+#pause-voices .play,#pause-voices[aria-pressed=true] .pause{display:none}
+#pause-voices[aria-pressed=true] .play{display:inline}
+#pause-voices:focus-visible{outline-color:white}
+.bubble:lang(en){text-align:left}
+.timer div:lang(en){transform-origin:left}
+#bubbles>div:nth-child(2):lang(en){margin-right:0;margin-left:auto}
+@media(max-width:960px){.bubble{min-height:185px}#bubbles>div{width:94%}}
+@media(max-width:760px){
+.inner{padding:30px 0;width:90%}
+.small{padding-top:6px;margin-top:7px}
+.duplex{flex-direction:column}.message-heading,#bubbles{width:100%}.message-heading{display:flex;align-items:center;flex-wrap:wrap;justify-content:center;margin-bottom:25px}
+.message-heading h2{font-size:2rem;margin:0;line-height:1.3}.sprig{height:83px;width:80px}.timer{margin-top:20px}.message-heading .clock{margin:14px 20% 0}
+#bubbles{gap:12px}.bubble{padding:14px 16px;min-height:155px}.bubble .words{font-size:1rem}.bubble .small{font-size:.86rem}
+
+}
+@media(prefers-reduced-motion:reduce){.entrance{animation:none}.timer div{transition:none}}
+@media(min-width:1050px){.bubble{min-height:173px}}
+@media(max-width:760px){.bubble{min-height:179px}}
+
+#review-text{margin:60px auto;width:min(92vw,510px);padding:clamp(20px,5vw,38px);border-radius:24px;background:var(--paper);color:var(--deep);font-family:Ola,Arial,sans-serif}
+#review-text h3{text-align:center;margin:0 0 20px;font:700 1.75rem Naskh,serif}
+#review-text p{font-size:1.1rem;line-height:2.1;margin:12px 0 0;padding:18px 22px;background:#202c33;color:#fff;border-radius:4px 20px 20px;text-align:right;white-space:pre-line}
